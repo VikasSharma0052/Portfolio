@@ -20,8 +20,17 @@
 
   <link rel="stylesheet" href="./styles.css" />
 
-  <!-- Fix Middle Project Cards Hit-Testing & Full-Card Link Behavior -->
+  <!-- Fix Middle Project Cards Sticky Hit-Testing & Full-Card Link Behavior -->
   <style>
+    .projects-sticky-stage,
+    .coverflow-viewport {
+      perspective: none !important;
+    }
+
+    .projects-sticky-stage {
+      z-index: 20 !important;
+    }
+
     .coverflow-viewport,
     .coverflow-track,
     .coverflow-card {
@@ -33,6 +42,11 @@
       pointer-events: auto;
       text-decoration: none;
       color: inherit;
+    }
+
+    .coverflow-pagination .dot {
+      cursor: pointer;
+      pointer-events: auto;
     }
   </style>
 
@@ -995,6 +1009,7 @@
     const coverflowCards = document.querySelectorAll('.coverflow-card');
     const coverflowDots = document.querySelectorAll('#coverflow-dots .dot');
     const carouselTrack = document.querySelector('.projects-carousel-track');
+    const projectsStickyStage = document.querySelector('.projects-sticky-stage');
     const eduPinTrack = document.getElementById('edu-pin-track');
     const eduCard1 = document.getElementById('edu-card-1');
     const eduWrap2 = document.getElementById('edu-wrap-2');
@@ -1315,6 +1330,45 @@
 
     window.addEventListener('scroll', updateScrollDrivenComponents, { passive: true });
     updateScrollDrivenComponents();
+
+    // Clickable pagination dots to jump directly to any project card
+    coverflowDots.forEach((dot, idx) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!carouselTrack || coverflowCards.length < 2) return;
+        const clampedP = idx / (coverflowCards.length - 1);
+        const rawP = 0.08 + clampedP * 0.84;
+        const trackTop = carouselTrack.getBoundingClientRect().top + window.scrollY;
+        const targetScrollY = trackTop + rawP * cachedTrackHeights.carouselMax;
+        window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+      });
+    });
+
+    // Visual bounding-box click fallback for sticky coverflow middle cards
+    projectsStickyStage?.addEventListener('click', (e) => {
+      if (e.target.closest('a.coverflow-card') || e.target.closest('.coverflow-pagination')) {
+        return;
+      }
+      const candidates = Array.from(coverflowCards)
+        .filter((card) => card.style.pointerEvents !== 'none' && parseFloat(card.style.opacity || '1') > 0.3)
+        .sort((a, b) => (parseInt(b.style.zIndex || '0', 10) - parseInt(a.style.zIndex || '0', 10)));
+
+      for (const card of candidates) {
+        const rect = card.getBoundingClientRect();
+        if (
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom
+        ) {
+          const href = card.getAttribute('href');
+          if (href) {
+            window.open(href, '_blank', 'noopener,noreferrer');
+          }
+          break;
+        }
+      }
+    });
 
     /* ============================================================================
        5. Interactive Smooth Spring Caret & Formspree Submission with Toast Pop-Up
@@ -2003,7 +2057,7 @@
             const ry = THREE.MathUtils.clamp(offset * -34, -45, 45);
             const scale = Math.max(0.72, 1 - absOffset * 0.14);
             const opacity = Math.max(0.25, 1 - absOffset * 0.35);
-            const zIndex = Math.round(100 - absOffset * 10);
+            const zIndex = absOffset <= 0.5 ? 200 : Math.round(100 - absOffset * 10);
             card.style.transform = `perspective(1200px) translateX(${tx.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
             card.style.opacity = `${opacity.toFixed(2)}`;
             card.style.zIndex = `${zIndex}`;
