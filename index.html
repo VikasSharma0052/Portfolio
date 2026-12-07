@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikas Sharma — Data Analyst Portfolio</title>
+  <meta name="description" content="Vikas Sharma — Data Analyst Portfolio. Python, SQL, Power BI, Excel &amp; Statistics. Turning raw data into decisions that matter." />
+
+  <!-- Preconnect & Preload Critical Resources for Fast Startup -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js" />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Three.js ES Module Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-nav-theme="dark">
+  <!-- Fixed Background Video Layer (z-index: 1) -->
+  <div class="video-backdrop" aria-hidden="true">
+    <video
+      id="bg-video-a"
+      class="bg-video is-active"
+      autoplay
+      loop
+      muted
+      playsinline
+      poster="./images/vault-bg_2.webp"
+      preload="auto"
+    >
+      <source src="./videos/video_1_fast.mp4" type="video/mp4" />
+      <source src="./videos/video_1_seamless.mp4" type="video/mp4" />
+      <source src="./videos/video_1.mp4" type="video/mp4" />
+    </video>
+    <div class="video-vignette"></div>
+    <!-- Responsive Corner Watermark Concealment Mask (z-index: 2) -->
+    <div id="star-mask" class="star-mask"></div>
+  </div>
+
+  <!-- Fixed Transparent 3D Bee WebGL Canvas (z-index: 20) -->
+  <canvas id="bee-canvas" aria-hidden="true"></canvas>
+
+  <!-- Invisible Blur Shield Around Top Navbar (z-index: 35) -->
+  <div class="nav-blur-shield" aria-hidden="true"></div>
+
+  <!-- Fixed Top Navigation Bar (z-index: 40) -->
+  <header class="top-nav" role="banner">
+    <a href="#home" class="brand-lockup" aria-label="Vikas Sharma Home">
+      <span class="brand-name">Vikas Sharma</span>
+    </a>
+
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#home" class="nav-link active" data-section="home">Home</a>
+      <a href="#about" class="nav-link" data-section="about">About</a>
+      <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+      <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+      <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+      <a href="#education" class="nav-link" data-section="education">Education</a>
+      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#contact" class="nav-cta-btn">
+        <span>Resume</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </a>
+
+      <button
+        id="menu-toggle"
+        class="icon-btn mobile-only"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile / Drawer Menu -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <button id="drawer-close" class="icon-btn drawer-close" type="button" aria-label="Close menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="drawer-eyebrow">Vikas Sharma &middot; Portfolio</div>
+      <nav class="drawer-links" aria-label="Drawer navigation">
+        <a href="#home" class="drawer-link" data-section="home">Home</a>
+        <a href="#about" class="drawer-link" data-section="about">About</a>
+        <a href="#skills" class="drawer-link" data-section="skills">Skills</a>
+        <a href="#experience" class="drawer-link" data-section="experience">Experience</a>
+        <a href="#projects" class="drawer-link" data-section="projects">Projects</a>
+        <a href="#education" class="drawer-link" data-section="education">Education</a>
+        <a href="#contact" class="drawer-link" data-section="contact">Contact</a>
+      </nav>
+      <a href="#contact" class="drawer-cta-btn">Resume / Contact &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Main Scrollable Experience (z-index: 10) -->
+  <main class="scroll-container">
+    <!-- =================================================================
+         HERO SECTION (#home, Dark Theme)
+         ================================================================= -->
+    <section id="home" class="story-section hero-section" data-theme="dark">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="eyebrow-line eyebrow-line--left" aria-hidden="true"></span>
+          <span class="eyebrow-text">Hello!</span>
+          <span class="eyebrow-line eyebrow-line--right" aria-hidden="true"></span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-title-main">
+            I'm <span class="hero-title-accent">Vikas Sharma</span>
+          </span>
+          <div class="hero-typing-row">
+            <span id="hero-typed-text" class="hero-typed-text"></span><span class="hero-typed-cursor">|</span>
+          </div>
+        </h1>
+
+        <p class="hero-subcopy">
+          Turning raw data into decisions that actually matter
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#projects" class="btn-primary">
+            <span>View My Work</span>
+            <span class="btn-badge" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </span>
+          </a>
+
+          <a href="#contact" class="btn-secondary">
+            <span>Get In Touch</span>
+            <span class="btn-badge" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Continuous Theme Transition to #about -->
+      <div class="theme-transition-blend blend-hero-to-about" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 01: ABOUT (#about, Light Theme, #e7e3fb -> #ece9fc)
+         ================================================================= -->
+    <section id="about" class="story-section portfolio-section light-theme section-about" data-theme="light">
+      <div class="edge-decor decor-top-left" aria-hidden="true">
+        <img
+          src="./images/Dewy%20Purple%20Wisteria%20Corner%20Bouquet.webp"
+          alt=""
+          class="decor-img flower-mask-top-left"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="section-inner content-stage">
+        <div class="about-grid">
+          <!-- Left Column: Profile Card + Stat Row -->
+          <div class="about-left-col reveal">
+            <div class="profile-card light-glass-card">
+              <div class="profile-header-banner">
+                <div class="avatar-ring">
+                  <div class="avatar-circle">
+                    <img
+                      src="./images/Vikas_Sharma-removebg-preview.webp"
+                      alt="Vikas Sharma"
+                      class="avatar-photo"
+                      decoding="async"
+                      onerror="this.onerror=null; this.src='./images/Vikas_Sharma-removebg-preview.png';"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="profile-body">
+                <div class="profile-meta-list">
+                  <div class="profile-meta-row">
+                    <span class="meta-label">NAME:</span>
+                    <span class="meta-value">Vikas Sharma</span>
+                  </div>
+                  <div class="profile-meta-row">
+                    <span class="meta-label">ROLE:</span>
+                    <span class="meta-value">Data Analyst</span>
+                  </div>
+                  <div class="profile-meta-row">
+                    <span class="meta-label">ADDRESS:</span>
+                    <span class="meta-value">Uttar Pradesh, India</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 Stat Cards Below Profile -->
+            <div class="about-stat-row">
+              <div class="about-mini-stat light-glass-card">
+                <span class="mini-stat-num">6+</span>
+                <span class="mini-stat-label">Projects Completed</span>
+              </div>
+              <div class="about-mini-stat light-glass-card">
+                <span class="mini-stat-num">4</span>
+                <span class="mini-stat-label">Tools and Technologies</span>
+              </div>
+              <div class="about-mini-stat light-glass-card">
+                <span class="mini-stat-num">11 Mo</span>
+                <span class="mini-stat-label">Experience</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Bio + Actions -->
+          <div class="about-right-col reveal">
+            <h2 class="section-heading light-heading">
+              About <span class="italic-accent-dark">Me</span>
+            </h2>
+            <div class="about-bio-paragraphs">
+              <p>
+                I'm <strong>Vikas Sharma</strong>, as a data analyst, I transform data to draw conclusions that helps to make business decisions. In order to spot trends and insights, I work on data analysis, visualization, and reporting.
+              </p>
+              <p>
+                I've worked with Python, SQL, Excel, Power BI and Tableau as my technical skills where I use major data libraries to create dashboards, model data, write analytical queries, and conduct exploratory data analysis (EDA). Additionally, I like working on every data analysis process as from cleaning the data to presenting the insights.
+              </p>
+              <p>
+                I have good problem-solving and decision-making abilities in addition to my technical skills. Apart from that, I also like to present solutions that have an impact on business and for those working in a data environment.
+              </p>
+            </div>
+
+            <div class="about-action-bar">
+              <div class="about-action-stat">
+                <span class="big-counter">6+</span>
+                <span class="big-counter-label">Projects Completed</span>
+              </div>
+              <div class="about-btn-group">
+                <a href="https://github.com/VikasSharma0052" target="_blank" rel="noopener noreferrer" class="btn-light-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/vikas-sharma-83317624a" target="_blank" rel="noopener noreferrer" class="btn-light-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 02: SKILLS (#skills, Fanned Card Deck)
+         5 Cards: Python, SQL, Power BI, Excel, Statistics
+         ================================================================= -->
+    <section id="skills" class="story-section portfolio-section light-theme skills-track" data-theme="light">
+      <div class="skills-sticky-stage">
+        <div class="section-inner skills-content">
+          <div class="skills-header text-center reveal">
+            <h2 class="section-heading light-heading">
+              Skills &amp; <span class="italic-accent-dark">Tools</span>
+            </h2>
+            <p class="skills-subtitle">
+              Core tools and technologies I use to extract, analyze, and communicate data.
+            </p>
+          </div>
+
+          <!-- 5-Card Fanned Deck Container -->
+          <div class="skills-deck-container">
+            <div class="skills-deck" id="skills-deck">
+              <!-- Card 1: Python (z-index: 50) -->
+              <article class="skill-card light-glass-card" data-index="0">
+                <div class="skill-card-banner">
+                  <img src="./images/python%20skills.webp" alt="Python" class="skill-banner-img" loading="lazy" decoding="async" />
+                </div>
+                <div class="skill-card-body">
+                  <h3 class="skill-title">Python</h3>
+                  <p class="skill-desc">
+                    Data manipulation with Pandas &amp; NumPy, visualization with Matplotlib &amp; Seaborn, and exploratory data analysis.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 2: SQL (z-index: 40) -->
+              <article class="skill-card light-glass-card" data-index="1">
+                <div class="skill-card-banner">
+                  <img src="./images/sql%20skills.webp" alt="SQL" class="skill-banner-img" loading="lazy" decoding="async" />
+                </div>
+                <div class="skill-card-body">
+                  <h3 class="skill-title">SQL</h3>
+                  <p class="skill-desc">
+                    Complex queries, joins, aggregations, window functions, and relational databases for data extraction.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 3: Power BI (z-index: 30) -->
+              <article class="skill-card light-glass-card" data-index="2">
+                <div class="skill-card-banner">
+                  <img src="./images/powerbi%20skills.webp" alt="Power BI" class="skill-banner-img" loading="lazy" decoding="async" />
+                </div>
+                <div class="skill-card-body">
+                  <h3 class="skill-title">Power BI</h3>
+                  <p class="skill-desc">
+                    Interactive reports and dashboards, DAX calculations, and connecting multiple data sources for business intelligence.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 4: Excel (z-index: 20) -->
+              <article class="skill-card light-glass-card" data-index="3">
+                <div class="skill-card-banner">
+                  <img src="./images/excel%20skills.webp" alt="Excel" class="skill-banner-img" loading="lazy" decoding="async" />
+                </div>
+                <div class="skill-card-body">
+                  <h3 class="skill-title">Excel</h3>
+                  <p class="skill-desc">
+                    Advanced formulas, Pivot Tables, XLOOKUP, Power Query, and analytical models for business use cases.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 5: Statistics (z-index: 10) -->
+              <article class="skill-card light-glass-card" data-index="4">
+                <div class="skill-card-banner">
+                  <img src="./images/statistics%20skills.webp" alt="Statistics" class="skill-banner-img" loading="lazy" decoding="async" />
+                </div>
+                <div class="skill-card-body">
+                  <h3 class="skill-title">Statistics</h3>
+                  <p class="skill-desc">
+                    Descriptive &amp; inferential statistics, hypothesis testing and probability distributions.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 03: EXPERIENCE (#experience, Dark Theme)
+         ================================================================= -->
+    <section id="experience" class="story-section portfolio-section dark-experience-theme section-experience" data-theme="dark">
+      <div class="edge-decor decor-left-vine" aria-hidden="true">
+        <img
+          src="./images/Dewy%20Purple%20Wisteria%20Corner%20Bouquet.webp"
+          alt=""
+          class="decor-img flower-mask-top-left"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="section-inner content-stage">
+        <div class="experience-header text-center reveal">
+          <h2 class="section-heading dark-heading">
+            Work <span class="italic-accent-light">Experience</span>
+          </h2>
+          <p class="experience-subtitle">
+            Real-world experience that shaped my professional skills.
+          </p>
+        </div>
+
+        <div class="experience-timeline-wrap reveal">
+          <div class="experience-card glass-card">
+            <div class="exp-badge-row">
+              <span class="exp-date-pill">JAN 2026 &ndash; NOV 2026 &bull; 11 MONTHS</span>
+            </div>
+
+            <h3 class="exp-role">SEO Executive</h3>
+            <div class="exp-company-lockup">
+              <span class="company-name">IPREALM Technologies Pvt. Ltd.</span>
+            </div>
+
+            <p class="exp-summary" style="font-size: 15px; color: #e9d5ff; margin-bottom: 18px; line-height: 1.6;">
+              3 months internship and 8 months of real-world experience as an SEO Executive.
+            </p>
+
+            <ul class="exp-bullets">
+              <li>Generated high-quality content for SEO, AEO, and GEO optimization.</li>
+              <li>Created high-quality backlinks (image, PDF, article, etc.) to improve website ranking.</li>
+              <li>Formatted content using semantic tags and created keyword-rich, high-quality titles.</li>
+              <li>Added relevant keywords and hyperlinks with keyword-rich anchor texts to increase website traffic.</li>
+              <li>Updated and maintained weekly keyword ranking records.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 04: PROJECTS (#projects, Light Theme)
+         Real GitHub Repositories from github.com/VikasSharma0052
+         ================================================================= -->
+    <section id="projects" class="story-section portfolio-section light-theme section-projects-full" data-theme="light">
+      <!-- Block A: 3D Coverflow Carousel Track -->
+      <div class="projects-carousel-track">
+        <div class="projects-sticky-stage">
+          <div class="edge-decor decor-top-right" aria-hidden="true">
+            <img
+              src="./images/Glowing%20Purple-Gold%20Crystal%20Orchid%20Branch.webp"
+              alt=""
+              class="decor-img flower-mask-top-right"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="section-inner projects-content">
+            <div class="projects-header text-center reveal">
+              <h2 class="section-heading light-heading">
+                Featured <span class="italic-accent-dark">Projects</span>
+              </h2>
+              <p class="projects-subtitle">
+                A selection of real-world data analytics projects from my GitHub repositories.
+              </p>
+            </div>
+
+            <!-- 3D Perspective Coverflow Carousel -->
+            <div class="coverflow-viewport">
+              <div class="coverflow-track" id="coverflow-track">
+                <!-- Project 1: Prism Insurance Data Analysis -->
+                <article class="coverflow-card light-glass-card" data-index="0">
+                  <div class="project-banner banner-grad-1">
+                    <div class="project-icon-badge" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                      </svg>
+                    </div>
+                    <div class="project-tags">
+                      <span class="p-tag">POWER BI</span>
+                      <span class="p-tag">MS SQL</span>
+                      <span class="p-tag">DAX</span>
+                    </div>
+                  </div>
+                  <div class="project-card-body">
+                    <h3 class="project-title">Prism Insurance Data Analysis</h3>
+                    <p class="project-desc">
+                      Analyzed 10,004 insurance policy and claim records across 5 policy types using MS SQL Server and an interactive Power BI KPI dashboard.
+                    </p>
+                    <a href="https://github.com/VikasSharma0052/Prism-Insurance-Data-Analysis-PowerBI" target="_blank" rel="noopener noreferrer" class="project-link">
+                      <span>View Project</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Project 2: ElectroHub E-Commerce Store Data Analysis -->
+                <article class="coverflow-card light-glass-card" data-index="1">
+                  <div class="project-banner banner-grad-2">
+                    <div class="project-icon-badge" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                      </svg>
+                    </div>
+                    <div class="project-tags">
+                      <span class="p-tag">POWER BI</span>
+                      <span class="p-tag">POWER QUERY</span>
+                      <span class="p-tag">DAX</span>
+                    </div>
+                  </div>
+                  <div class="project-card-body">
+                    <h3 class="project-title">ElectroHub E-Commerce Analysis</h3>
+                    <p class="project-desc">
+                      Two-page interactive Power BI report analyzing 3.51K orders (2020&ndash;2024), profit margins, promotional discounts, and top products.
+                    </p>
+                    <a href="https://github.com/VikasSharma0052/ElectroHub-E-Commerce-Store-Data-Analysis---PowerBI" target="_blank" rel="noopener noreferrer" class="project-link">
+                      <span>View Project</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Project 3: Coffee Shop Sales Analysis -->
+                <article class="coverflow-card light-glass-card" data-index="2">
+                  <div class="project-banner banner-grad-3">
+                    <div class="project-icon-badge" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                        <line x1="6" y1="2" x2="6" y2="4"/>
+                        <line x1="10" y1="2" x2="10" y2="4"/>
+                        <line x1="14" y1="2" x2="14" y2="4"/>
+                      </svg>
+                    </div>
+                    <div class="project-tags">
+                      <span class="p-tag">EXCEL</span>
+                      <span class="p-tag">PIVOT TABLES</span>
+                      <span class="p-tag">SLICERS</span>
+                    </div>
+                  </div>
+                  <div class="project-card-body">
+                    <h3 class="project-title">Coffee Shop Sales Analysis</h3>
+                    <p class="project-desc">
+                      Interactive Excel dashboard evaluating 149,116 transactions across 3 store locations, uncovering peak hours, footfall, and product trends.
+                    </p>
+                    <a href="https://github.com/VikasSharma0052/Coffee-Shop-Sales-Analysis" target="_blank" rel="noopener noreferrer" class="project-link">
+                      <span>View Project</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Project 4: Superstore Sales Analysis -->
+                <article class="coverflow-card light-glass-card" data-index="3">
+                  <div class="project-banner banner-grad-4">
+                    <div class="project-icon-badge" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 3v18h18"/>
+                        <path d="M18 17V9"/>
+                        <path d="M13 17V5"/>
+                        <path d="M8 17v-3"/>
+                      </svg>
+                    </div>
+                    <div class="project-tags">
+                      <span class="p-tag">PYTHON</span>
+                      <span class="p-tag">PANDAS</span>
+                      <span class="p-tag">PLOTLY</span>
+                    </div>
+                  </div>
+                  <div class="project-card-body">
+                    <h3 class="project-title">Superstore Sales Analysis</h3>
+                    <p class="project-desc">
+                      Exploratory analysis of 9,994 Sample Superstore orders in Python &amp; Plotly uncovering monthly sales trends, profit, and segment performance.
+                    </p>
+                    <a href="https://github.com/VikasSharma0052/Superstore-Sales-Analysis" target="_blank" rel="noopener noreferrer" class="project-link">
+                      <span>View Project</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Project 5: Flight Price Data Analysis -->
+                <article class="coverflow-card light-glass-card" data-index="4">
+                  <div class="project-banner banner-grad-5">
+                    <div class="project-icon-badge" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+                      </svg>
+                    </div>
+                    <div class="project-tags">
+                      <span class="p-tag">PYTHON</span>
+                      <span class="p-tag">PANDAS</span>
+                      <span class="p-tag">NUMPY</span>
+                    </div>
+                  </div>
+                  <div class="project-card-body">
+                    <h3 class="project-title">Flight Price Data Analysis</h3>
+                    <p class="project-desc">
+                      Cleaned and transformed 10,683 airline ticket records using Pandas and NumPy, engineering temporal features across routes and stops.
+                    </p>
+                    <a href="https://github.com/VikasSharma0052/Flight-Price-Data-Analysis" target="_blank" rel="noopener noreferrer" class="project-link">
+                      <span>View Project</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Project 6: Red Wine EDA -->
+                <article class="coverflow-card light-glass-card" data-index="5">
+                  <div class="project-banner banner-grad-6">
+                    <div class="project-icon-badge" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 22h8"/>
+                        <path d="M12 15v7"/>
+                        <path d="M7 10a5 5 0 0 0 10 0c0-3-1-6-1-8H8s-1 5-1 8Z"/>
+                      </svg>
+                    </div>
+                    <div class="project-tags">
+                      <span class="p-tag">PYTHON</span>
+                      <span class="p-tag">SEABORN</span>
+                      <span class="p-tag">MATPLOTLIB</span>
+                    </div>
+                  </div>
+                  <div class="project-card-body">
+                    <h3 class="project-title">Red Wine Quality EDA</h3>
+                    <p class="project-desc">
+                      Exploratory analysis of 1,599 physicochemical wine records handling duplicates and visualizing alcohol-to-quality correlations.
+                    </p>
+                    <a href="https://github.com/VikasSharma0052/Red-Wine-EDA" target="_blank" rel="noopener noreferrer" class="project-link">
+                      <span>View Project</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Pagination Indicator Dots -->
+            <div class="coverflow-pagination" id="coverflow-dots">
+              <span class="dot active" data-index="0"></span>
+              <span class="dot" data-index="1"></span>
+              <span class="dot" data-index="2"></span>
+              <span class="dot" data-index="3"></span>
+              <span class="dot" data-index="4"></span>
+              <span class="dot" data-index="5"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block B: GitHub Stats Banner -->
+      <div class="github-banner-wrapper">
+        <div class="github-stats-card dark-glass-card">
+          <div class="gh-stats-grid">
+            <div class="gh-stat-col">
+              <span class="gh-num">6+</span>
+              <span class="gh-lbl">Datasets Analyzed</span>
+            </div>
+            <div class="gh-stat-col">
+              <span class="gh-num">6+</span>
+              <span class="gh-lbl">Projects Completed</span>
+            </div>
+            <div class="gh-stat-col">
+              <span class="gh-num">3</span>
+              <span class="gh-lbl">Dashboards Built</span>
+            </div>
+            <div class="gh-stat-col">
+              <span class="gh-num">300+</span>
+              <span class="gh-lbl">Hours Spent Learning</span>
+            </div>
+          </div>
+          <div class="gh-cta-center-block">
+            <h3 class="gh-more-title" style="font-family: var(--font-serif); font-size: clamp(28px, 3vw, 40px); font-weight: 600; color: #fff;">
+              More projects on <span style="color: #f59e0b;">GitHub</span>
+            </h3>
+            <p class="gh-cta-text" style="margin-bottom: 8px;">
+              I love to solve business problems &amp; uncover hidden data stories
+            </p>
+            <a href="https://github.com/VikasSharma0052" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 12px 28px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>View GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 05: EDUCATION (#education, Sticky Stacking Cards)
+         ================================================================= -->
+    <section id="education" class="story-section portfolio-section light-theme education-track" data-theme="light">
+      <div class="education-pin-track" id="edu-pin-track">
+        <div class="education-sticky-stage">
+          <div class="section-inner education-content">
+            <div class="education-header-pinned text-center">
+              <h2 class="section-heading light-heading">
+                Education
+              </h2>
+              <p class="education-subtitle">
+                Academic Foundation and Educational Development
+              </p>
+            </div>
+
+            <div class="edu-stack-viewport" id="edu-stack">
+              <!-- Card 1: 10th & 12th CBSE -->
+              <div class="edu-card-sticky-wrap" id="edu-wrap-1">
+                <article class="edu-card light-glass-card edu-card-1" id="edu-card-1">
+                  <div class="edu-card-top">
+                    <span class="edu-degree-pill">2018 &ndash; 2021</span>
+                    <span class="edu-score-badge">CBSE Board</span>
+                  </div>
+                  <h3 class="edu-title">10th &amp; 12th (PCM) &ndash; CBSE Board</h3>
+                  <p class="edu-institution">Silver Shine Senior Secondary School, Uttar Pradesh</p>
+                  <p class="edu-desc">
+                    I've completed my schooling from Silver Shine Sr. Sec. School with PCM background under the CBSE board. My core subjects includes Physics, Chemistry, Mathematics, English, and Physical Education. My school life helped me become more disciplined, improve my communication skills, and taught me the importance of time management. I scored 76% in Class 10th and 66% in Class 12th.
+                  </p>
+                  <div class="edu-skills-row">
+                    <span class="edu-skill-pill">PHYSICS</span>
+                    <span class="edu-skill-pill">CHEMISTRY</span>
+                    <span class="edu-skill-pill">MATHEMATICS</span>
+                    <span class="edu-skill-pill">ENGLISH</span>
+                    <span class="edu-skill-pill">PHYSICAL EDUCATION</span>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Card 2: B.Tech CSE -->
+              <div class="edu-card-sticky-wrap" id="edu-wrap-2">
+                <article class="edu-card light-glass-card edu-card-2" id="edu-card-2">
+                  <div class="edu-card-top">
+                    <span class="edu-degree-pill">2021 &ndash; 2025 &middot; CGPA: 5.8</span>
+                    <span class="edu-score-badge">AKTU</span>
+                  </div>
+                  <h3 class="edu-title">B.Tech &mdash; Computer Science &amp; Engineering</h3>
+                  <p class="edu-institution">AKTU University, Uttar Pradesh</p>
+                  <p class="edu-desc">
+                    I've completed my B.Tech from IIMT College of Engineering in the field of Computer Science and Engineering with overall grade of 5.8 CGPA. During my college journey, I developed technical skills in the Computer field and soft skills also. I learned programming languages 'Python', and 'SQL' for database management to work with databases. Along with my technical learning, I also improved my discipline, communication and interpersonal skills which helped me grow both personally and professionally.
+                  </p>
+                  <div class="edu-skills-row">
+                    <span class="edu-skill-pill">PYTHON</span>
+                    <span class="edu-skill-pill">DBMS</span>
+                    <span class="edu-skill-pill">SQL</span>
+                    <span class="edu-skill-pill">GITHUB</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-cta-center">
+        <a href="#contact" class="btn-primary">
+          <span>Download CV</span>
+          <span class="btn-badge" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 06: CONTACT & FOOTER (#contact, Dark Theme, #05020d)
+         ================================================================= -->
+    <section id="contact" class="story-section portfolio-section dark-experience-theme section-contact" data-theme="dark">
+      <div class="section-inner content-stage">
+        <div class="contact-header text-center reveal">
+          <h2 class="section-heading dark-heading">
+            Get in <span class="italic-accent-light">Touch</span>
+          </h2>
+          <p class="contact-subtitle">
+            Whether it's a project, collaboration, or just a chat about analytics &mdash; I'm open. I respond within 24 hours.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Column: 5 Official Contact Info Cards -->
+          <div class="contact-info-col reveal">
+            <a href="mailto:vs3271908@gmail.com" class="contact-card glass-card">
+              <div class="contact-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div class="contact-card-text">
+                <span class="c-label">EMAIL</span>
+                <span class="c-val">vs3271908@gmail.com</span>
+              </div>
+            </a>
+
+            <div class="contact-card glass-card">
+              <div class="contact-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="contact-card-text">
+                <span class="c-label">LOCATION</span>
+                <span class="c-val">Uttar Pradesh, India</span>
+              </div>
+            </div>
+
+            <a href="tel:+918130894733" class="contact-card glass-card">
+              <div class="contact-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div class="contact-card-text">
+                <span class="c-label">PHONE</span>
+                <span class="c-val">+91-8130894733</span>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/vikas-sharma-83317624a" target="_blank" rel="noopener noreferrer" class="contact-card glass-card">
+              <div class="contact-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </div>
+              <div class="contact-card-text">
+                <span class="c-label">LINKEDIN</span>
+                <span class="c-val">linkedin.com/in/vikas-sharma-83317624a</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/VikasSharma0052" target="_blank" rel="noopener noreferrer" class="contact-card glass-card">
+              <div class="contact-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+              </div>
+              <div class="contact-card-text">
+                <span class="c-label">GITHUB</span>
+                <span class="c-val">github.com/VikasSharma0052</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Right Column: Interactive Form with Smooth Spring Caret -->
+          <div class="contact-form-col reveal">
+            <form
+              class="glass-card contact-form"
+              id="contact-form"
+              action="https://formspree.io/f/mlgzqqyq"
+              method="POST"
+            >
+              <div class="form-group">
+                <label for="form-name" class="form-label">YOUR NAME</label>
+                <div class="input-caret-wrap">
+                  <input
+                    type="text"
+                    id="form-name"
+                    name="name"
+                    class="form-input spring-input"
+                    placeholder="e.g. Eleanor Vance"
+                    required
+                    autocomplete="name"
+                  />
+                  <span class="caret-ruler" aria-hidden="true"></span>
+                  <div class="spring-caret" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="form-email" class="form-label">EMAIL ADDRESS</label>
+                <div class="input-caret-wrap">
+                  <input
+                    type="text"
+                    inputmode="email"
+                    id="form-email"
+                    name="email"
+                    class="form-input spring-input"
+                    placeholder="e.g. eleanor@company.io"
+                    pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+                    title="Please enter a valid email address"
+                    required
+                    autocomplete="email"
+                  />
+                  <span class="caret-ruler" aria-hidden="true"></span>
+                  <div class="spring-caret" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="form-subject" class="form-label">SUBJECT</label>
+                <div class="input-caret-wrap">
+                  <input
+                    type="text"
+                    id="form-subject"
+                    name="subject"
+                    class="form-input spring-input"
+                    placeholder="Project Inquiry / Job Opportunity"
+                    required
+                  />
+                  <span class="caret-ruler" aria-hidden="true"></span>
+                  <div class="spring-caret" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="form-message" class="form-label">MESSAGE</label>
+                <textarea
+                  id="form-message"
+                  name="message"
+                  rows="4"
+                  class="form-textarea"
+                  placeholder="Share details about your dataset, project scope, or opportunity..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary form-submit-btn">
+                <span>Send Message</span>
+                <span class="btn-badge" aria-hidden="true">&rarr;</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Portfolio Footer - 2-Tier Layout -->
+        <footer class="vault-footer">
+          <div class="footer-top-row">
+            <div class="footer-brand-block">
+              <h3 class="footer-name">Vikas Sharma</h3>
+              <p class="footer-role-line">Data Analyst | Python &bull; SQL &bull; Power BI &bull; Excel</p>
+            </div>
+            <div class="footer-social-btns">
+              <a href="https://www.linkedin.com/in/vikas-sharma-83317624a" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </a>
+              <a href="https://github.com/VikasSharma0052" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-bottom-row">
+            &copy; 2026 Vikas Sharma. All rights reserved.
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Form Submission Pop-Up Notification -->
+  <div id="form-toast" class="form-toast" role="status" aria-live="polite" aria-hidden="true">
+    <div id="form-toast-icon" class="form-toast-icon" aria-hidden="true"></div>
+    <div class="form-toast-content">
+      <div id="form-toast-title" class="form-toast-title"></div>
+      <div id="form-toast-msg" class="form-toast-msg"></div>
+    </div>
+    <button id="form-toast-close" class="form-toast-close" type="button" aria-label="Dismiss notification">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Inline ES Module for Direct file:// Double-Click Execution with Zero CORS Blocking -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    /* ============================================================================
+       1. UI, Navigation, Auto Theme Adaptation, Hash-Free Scroll & Typing Animation
+       ============================================================================ */
+    const navLinks = document.querySelectorAll('.nav-link');
+    const drawerLinks = document.querySelectorAll('.drawer-link');
+    const sections = document.querySelectorAll('.story-section');
+    const revealEls = document.querySelectorAll('.reveal');
+    const menuToggleBtn = document.getElementById('menu-toggle');
+    const drawerCloseBtn = document.getElementById('drawer-close');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const skillCards = document.querySelectorAll('.skill-card');
+    const skillsTrack = document.getElementById('skills');
+    const coverflowCards = document.querySelectorAll('.coverflow-card');
+    const coverflowDots = document.querySelectorAll('#coverflow-dots .dot');
+    const carouselTrack = document.querySelector('.projects-carousel-track');
+    const eduPinTrack = document.getElementById('edu-pin-track');
+    const eduCard1 = document.getElementById('edu-card-1');
+    const eduWrap2 = document.getElementById('edu-wrap-2');
+
+    // Cache section and track layout metrics to eliminate scroll-time layout thrashing
+    let cachedSections = [];
+    let cachedTrackHeights = { skillsMax: 1, carouselMax: 1, eduMax: 1 };
+
+    function cacheSectionMetrics() {
+      const vh = window.innerHeight;
+      cachedSections = Array.from(sections).map((sec) => ({
+        el: sec,
+        id: sec.id,
+        theme: sec.getAttribute('data-theme') || 'dark',
+        top: sec.offsetTop,
+        height: sec.offsetHeight,
+      }));
+      cachedTrackHeights.skillsMax = skillsTrack ? Math.max(1, skillsTrack.offsetHeight - vh) : 1;
+      cachedTrackHeights.carouselMax = carouselTrack ? Math.max(1, carouselTrack.offsetHeight - vh) : 1;
+      cachedTrackHeights.eduMax = eduPinTrack ? Math.max(1, eduPinTrack.offsetHeight - vh) : 1;
+    }
+    window.addEventListener('resize', cacheSectionMetrics);
+    window.addEventListener('load', cacheSectionMetrics);
+    cacheSectionMetrics();
+
+    function setActiveNav(sectionId) {
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.dataset.section === sectionId);
+      });
+    }
+
+    // Auto Light / Dark Theme Adaptation on Fixed Navbar + Scroll Spy
+    function updateNavTheme() {
+      const scrollY = window.scrollY;
+      const navH = 80;
+      let currentSecTheme = 'dark';
+      let currentSecId = 'home';
+
+      for (let i = 0; i < cachedSections.length; i++) {
+        const sec = cachedSections[i];
+        if (scrollY >= sec.top - navH && scrollY < sec.top + sec.height - navH) {
+          currentSecTheme = sec.theme;
+          currentSecId = sec.id;
+          break;
+        }
+      }
+
+      document.body.setAttribute('data-nav-theme', currentSecTheme);
+      if (currentSecId) setActiveNav(currentSecId);
+    }
+
+    window.addEventListener('scroll', updateNavTheme, { passive: true });
+    updateNavTheme();
+
+    // Hash-Free Smooth Navigation for all internal anchor links
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
+        const targetEl = document.querySelector(href);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+          if (mobileDrawer?.classList.contains('open')) closeDrawer();
+        }
+      });
+    });
+
+    // Reveal animations
+    if (!prefersReducedMotion) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Mobile / Drawer menu
+    function openDrawer() {
+      mobileDrawer?.classList.add('open');
+      mobileDrawer?.setAttribute('aria-hidden', 'false');
+      menuToggleBtn?.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeDrawer() {
+      mobileDrawer?.classList.remove('open');
+      mobileDrawer?.setAttribute('aria-hidden', 'true');
+      menuToggleBtn?.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggleBtn?.addEventListener('click', openDrawer);
+    drawerCloseBtn?.addEventListener('click', closeDrawer);
+    mobileDrawer?.addEventListener('click', (e) => {
+      if (e.target === mobileDrawer) closeDrawer();
+    });
+    drawerLinks.forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer?.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+
+    // Hero Typewriter Animation: Cycles through 3 exact roles
+    const typewriterStrings = ['Engineer', 'Python | SQL | PowerBI', 'Data Analyst'];
+    const typedTextEl = document.getElementById('hero-typed-text');
+    let strIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+      if (!typedTextEl) return;
+      const currentStr = typewriterStrings[strIndex];
+
+      if (isDeleting) {
+        charIndex--;
+        typedTextEl.textContent = currentStr.substring(0, charIndex);
+      } else {
+        charIndex++;
+        typedTextEl.textContent = currentStr.substring(0, charIndex);
+      }
+
+      let delay = isDeleting ? 45 : 85;
+
+      if (!isDeleting && charIndex === currentStr.length) {
+        delay = 1600;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        strIndex = (strIndex + 1) % typewriterStrings.length;
+        delay = 350;
+      }
+
+      setTimeout(typeLoop, delay);
+    }
+    typeLoop();
+
+    /* ============================================================================
+       2. Single Background Video Optimization (Auto-Pause Outside Hero)
+       ============================================================================ */
+    const bgVideo = document.getElementById('bg-video-a');
+    if (bgVideo) {
+      const playPromise = bgVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {});
+      }
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          const isHeroVisible = window.scrollY < window.innerHeight * 1.15;
+          if (!isHeroVisible && !bgVideo.paused) {
+            bgVideo.pause();
+          } else if (isHeroVisible && bgVideo.paused) {
+            bgVideo.play().catch(() => {});
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    /* ============================================================================
+       3. Star Mask & Screen Projection Math
+       ============================================================================ */
+    const starMaskEl = document.getElementById('star-mask');
+
+    function getFrustumHalfSize() {
+      const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+      const halfW = halfH * camera.aspect;
+      return { halfW, halfH };
+    }
+
+    function getVideoCoverInfo(px, py) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const srcW = 1920;
+      const srcH = 1080;
+
+      const scale = Math.max(vw / srcW, vh / srcH);
+      const renderedW = srcW * scale;
+      const renderedH = srcH * scale;
+      const offsetX = (vw - renderedW) / 2;
+      const offsetY = (vh - renderedH) / 2;
+
+      const screenX = offsetX + px * scale;
+      const screenY = offsetY + py * scale;
+
+      return { screenX, screenY, scale, vw, vh };
+    }
+
+    function updateStarMaskPosition() {
+      if (!starMaskEl) return;
+      const { screenX, screenY, scale } = getVideoCoverInfo(1730, 905);
+      starMaskEl.style.left = `${screenX}px`;
+      starMaskEl.style.top = `${screenY}px`;
+      const size = Math.round(95 * scale);
+      starMaskEl.style.width = `${size}px`;
+      starMaskEl.style.height = `${size}px`;
+    }
+
+    function videoPixelToWorld(px, py) {
+      const { screenX, screenY, vw, vh } = getVideoCoverInfo(px, py);
+
+      let clampedX = screenX;
+      let clampedY = screenY;
+      if (vw < 768) {
+        clampedX = Math.min(screenX, vw * 0.8);
+        clampedY = Math.min(screenY, vh * 0.86);
+      }
+
+      const ndcX = (clampedX / vw) * 2 - 1;
+      const ndcY = -(clampedY / vh) * 2 + 1;
+      const { halfW, halfH } = getFrustumHalfSize();
+
+      return {
+        x: ndcX * halfW,
+        y: ndcY * halfH,
+        pxToWorldY: (2 * halfH) / vh,
+      };
+    }
+
+    function ndcToWorld(ndcX, ndcY) {
+      const { halfW, halfH } = getFrustumHalfSize();
+      return {
+        x: ndcX * halfW,
+        y: ndcY * halfH,
+      };
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function lerpAngle(a, b, t) {
+      let diff = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI;
+      if (diff < -Math.PI) diff += Math.PI * 2;
+      return a + diff * t;
+    }
+
+    /* ============================================================================
+       4. Scroll Animations: Skills Peel Deck, 3D Coverflow, Stacking Cards
+       ============================================================================ */
+    let targetCoverflowIdx = 0;
+    let currentCoverflowIdx = 0;
+
+    function updateScrollDrivenComponents() {
+      // Batch DOM reads first to eliminate forced synchronous layout thrashing
+      const skillsTop = skillsTrack ? skillsTrack.getBoundingClientRect().top : 0;
+      const carouselTop = carouselTrack ? carouselTrack.getBoundingClientRect().top : 0;
+      const eduTop = eduPinTrack ? eduPinTrack.getBoundingClientRect().top : 0;
+
+      // 1. Skills Fanned Card Deck Peel (Dynamic for 5 Cards)
+      if (skillsTrack && skillCards.length > 0) {
+        const rawP = THREE.MathUtils.clamp(-skillsTop / cachedTrackHeights.skillsMax, 0, 1);
+        const clampedP = THREE.MathUtils.clamp((rawP - 0.05) / 0.90, 0, 1);
+        const totalPeels = skillCards.length - 1;
+        const exactStep = clampedP * totalPeels;
+        const activeIdx = Math.floor(exactStep);
+
+        skillCards.forEach((card, i) => {
+          card.style.zIndex = String((skillCards.length - i) * 10);
+
+          if (i < activeIdx) {
+            card.style.transform = 'translate3d(-140%, -18%, 0) rotate(-15deg) scale(1)';
+            card.style.opacity = '0';
+          } else if (i === activeIdx && i < totalPeels) {
+            const localP = exactStep - activeIdx;
+            const tx = -localP * 135;
+            const ty = -localP * 16;
+            const rot = -localP * 15;
+            const op = Math.max(0, 1 - Math.pow(localP, 1.8));
+            card.style.transform = `translate3d(${tx}%, ${ty}%, 0) rotate(${rot}deg) scale(1)`;
+            card.style.opacity = String(op);
+          } else {
+            const depth = i - exactStep;
+            const shift = Math.min(Math.max(0, depth), 2) * 6;
+            card.style.transform = `translate3d(${shift}px, ${shift}px, 0) rotate(0deg) scale(1)`;
+            card.style.opacity = depth <= 1.2 ? '1' : '0';
+          }
+        });
+      }
+
+      // 2. Projects 3D Coverflow Target Calculation
+      if (carouselTrack && coverflowCards.length > 0) {
+        const rawP = THREE.MathUtils.clamp(-carouselTop / cachedTrackHeights.carouselMax, 0, 1);
+        const clampedP = THREE.MathUtils.clamp((rawP - 0.08) / 0.84, 0, 1);
+        targetCoverflowIdx = clampedP * (coverflowCards.length - 1);
+      }
+
+      // 3. Education Pinned Immediate Card Stack (Card 2 B.Tech slides over Card 1 10th/12th)
+      if (eduPinTrack && eduCard1 && eduWrap2) {
+        const rawP = THREE.MathUtils.clamp(-eduTop / cachedTrackHeights.eduMax, 0, 1);
+        const stackP = easeInOutCubic(THREE.MathUtils.clamp((rawP - 0.12) / 0.72, 0, 1));
+
+        const scale1 = THREE.MathUtils.lerp(1, 0.93, stackP);
+        const bright1 = THREE.MathUtils.lerp(1, 0.93, stackP);
+        eduCard1.style.transform = `translate3d(0, ${-stackP * 12}px, 0) scale(${scale1.toFixed(3)})`;
+        eduCard1.style.filter = `brightness(${bright1.toFixed(3)})`;
+
+        const y2 = THREE.MathUtils.lerp(115, 8, stackP);
+        eduWrap2.style.transform = `translate3d(0, ${y2.toFixed(1)}%, 0)`;
+        eduWrap2.style.opacity = String(THREE.MathUtils.clamp(stackP * 2.2, 0, 1).toFixed(3));
+      }
+    }
+
+    window.addEventListener('scroll', updateScrollDrivenComponents, { passive: true });
+    updateScrollDrivenComponents();
+
+    /* ============================================================================
+       5. Interactive Smooth Spring Caret & Formspree Submission with Toast Pop-Up
+       ============================================================================ */
+    const springInputs = document.querySelectorAll('.spring-input');
+    const resetSpringCarets = [];
+
+    springInputs.forEach((input) => {
+      const wrap = input.closest('.input-caret-wrap');
+      const ruler = wrap?.querySelector('.caret-ruler');
+      const caret = wrap?.querySelector('.spring-caret');
+
+      if (!wrap || !ruler || !caret) return;
+
+      function updateCaretPosition() {
+        let selStart = input.value.length;
+        try {
+          if (typeof input.selectionStart === 'number') {
+            selStart = input.selectionStart;
+          }
+        } catch (_) {
+          selStart = input.value.length;
+        }
+        const textBefore = input.value.substring(0, selStart);
+        ruler.textContent = textBefore || '';
+        const maxOffset = Math.max(0, input.clientWidth - 38);
+        const offset = Math.min(Math.max(0, ruler.offsetWidth - input.scrollLeft), maxOffset);
+        caret.style.transform = `translate(${offset}px, -50%)`;
+      }
+
+      resetSpringCarets.push(() => {
+        ruler.textContent = '';
+        caret.style.transform = 'translate(0px, -50%)';
+      });
+
+      input.addEventListener('focus', () => {
+        wrap.classList.add('is-focused');
+        updateCaretPosition();
+      });
+
+      input.addEventListener('blur', () => {
+        wrap.classList.remove('is-focused');
+      });
+
+      input.addEventListener('input', updateCaretPosition);
+      input.addEventListener('keydown', () => requestAnimationFrame(updateCaretPosition));
+      input.addEventListener('click', updateCaretPosition);
+      input.addEventListener('keyup', updateCaretPosition);
+      input.addEventListener('scroll', updateCaretPosition);
+    });
+
+    // Formspree AJAX Submission + Status Pop-Up
+    const contactForm = document.getElementById('contact-form');
+    const formToast = document.getElementById('form-toast');
+    const formToastTitle = document.getElementById('form-toast-title');
+    const formToastMsg = document.getElementById('form-toast-msg');
+    const formToastClose = document.getElementById('form-toast-close');
+    const formToastIcon = document.getElementById('form-toast-icon');
+    let toastTimer = null;
+
+    function showFormToast(type, title, message) {
+      if (!formToast || !formToastTitle || !formToastMsg) return;
+      if (toastTimer) clearTimeout(toastTimer);
+
+      formToast.classList.remove('is-success', 'is-error');
+      formToast.classList.add(type === 'success' ? 'is-success' : 'is-error', 'is-visible');
+      formToast.setAttribute('aria-hidden', 'false');
+      formToastTitle.textContent = title;
+      formToastMsg.textContent = message;
+
+      if (formToastIcon) {
+        formToastIcon.innerHTML =
+          type === 'success'
+            ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+            : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+      }
+
+      toastTimer = setTimeout(() => {
+        formToast.classList.remove('is-visible');
+        formToast.setAttribute('aria-hidden', 'true');
+      }, 5000);
+    }
+
+    formToastClose?.addEventListener('click', () => {
+      if (toastTimer) clearTimeout(toastTimer);
+      formToast?.classList.remove('is-visible');
+      formToast?.setAttribute('aria-hidden', 'true');
+    });
+
+    contactForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const emailField = contactForm.querySelector('#form-email');
+      if (emailField && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim())) {
+        emailField.setCustomValidity('Please enter a valid email address.');
+        emailField.reportValidity();
+        return;
+      } else if (emailField) {
+        emailField.setCustomValidity('');
+      }
+
+      const submitBtn = contactForm.querySelector('.form-submit-btn');
+      const submitLabel = submitBtn?.querySelector('span:first-child');
+      const originalLabel = submitLabel ? submitLabel.textContent : 'Send Message';
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Sending...';
+
+      try {
+        const response = await fetch(contactForm.action || 'https://formspree.io/f/mlgzqqyq', {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' },
+        });
+
+        if (response.ok) {
+          showFormToast(
+            'success',
+            'Message Sent Successfully',
+            'Thank you for reaching out! Your message has been sent to Vikas Sharma.'
+          );
+          contactForm.reset();
+          resetSpringCarets.forEach((fn) => fn());
+        } else {
+          let errorDetail = 'Unable to send your message right now. Please try again.';
+          try {
+            const payload = await response.json();
+            if (payload?.errors?.length) {
+              errorDetail = payload.errors.map((err) => err.message).join(', ');
+            }
+          } catch (_) {}
+          showFormToast('error', 'Message Not Sent', errorDetail);
+        }
+      } catch (_) {
+        showFormToast(
+          'error',
+          'Message Not Sent',
+          'Network error occurred. Please check your internet connection and try again.'
+        );
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = originalLabel;
+      }
+    });
+
+    /* ============================================================================
+       6. Extended 7-Section 3D Bee Flight Choreography
+       ============================================================================ */
+    function getFlightKeyframes() {
+      const heroPos = videoPixelToWorld(1730, 905);
+      const mobScale = window.innerWidth < 640 ? 0.68 : 1.0;
+
+      const pAbout = ndcToWorld(0.36 * 2, 0.22 * 2);
+      const pSkills = ndcToWorld(-0.36 * 2, 0.05 * 2);
+      const pExp = ndcToWorld(0.34 * 2, -0.08 * 2);
+      const pProjects = ndcToWorld(-0.35 * 2, 0.28 * 2);
+      const pEdu = ndcToWorld(0.38 * 2, 0.04 * 2);
+      const pContact = ndcToWorld(-0.38 * 2, 0.24 * 2);
+
+      return [
+        {
+          t: 0.0,
+          x: heroPos.x,
+          y: heroPos.y,
+          z: 0,
+          yaw: THREE.MathUtils.degToRad(135),
+          pitch: THREE.MathUtils.degToRad(8),
+          roll: THREE.MathUtils.degToRad(-4),
+          scale: 0.85 * mobScale,
+        },
+        {
+          t: 0.16,
+          x: pAbout.x,
+          y: pAbout.y,
+          z: 0.22,
+          yaw: THREE.MathUtils.degToRad(45),
+          pitch: THREE.MathUtils.degToRad(6),
+          roll: THREE.MathUtils.degToRad(5),
+          scale: 0.90 * mobScale,
+        },
+        {
+          t: 0.33,
+          x: pSkills.x,
+          y: pSkills.y,
+          z: 0.25,
+          yaw: THREE.MathUtils.degToRad(140),
+          pitch: THREE.MathUtils.degToRad(6),
+          roll: THREE.MathUtils.degToRad(-6),
+          scale: 0.95 * mobScale,
+        },
+        {
+          t: 0.50,
+          x: pExp.x,
+          y: pExp.y,
+          z: 0.18,
+          yaw: THREE.MathUtils.degToRad(50),
+          pitch: THREE.MathUtils.degToRad(5),
+          roll: THREE.MathUtils.degToRad(6),
+          scale: 0.92 * mobScale,
+        },
+        {
+          t: 0.68,
+          x: pProjects.x,
+          y: pProjects.y,
+          z: 0.24,
+          yaw: THREE.MathUtils.degToRad(130),
+          pitch: THREE.MathUtils.degToRad(7),
+          roll: THREE.MathUtils.degToRad(-5),
+          scale: 0.85 * mobScale,
+        },
+        {
+          t: 0.84,
+          x: pEdu.x,
+          y: pEdu.y,
+          z: 0.20,
+          yaw: THREE.MathUtils.degToRad(40),
+          pitch: THREE.MathUtils.degToRad(5),
+          roll: THREE.MathUtils.degToRad(4),
+          scale: 0.90 * mobScale,
+        },
+        {
+          t: 1.0,
+          x: pContact.x,
+          y: pContact.y,
+          z: 0.25,
+          yaw: THREE.MathUtils.degToRad(125),
+          pitch: THREE.MathUtils.degToRad(6),
+          roll: THREE.MathUtils.degToRad(0),
+          scale: 0.82 * mobScale,
+        },
+      ];
+    }
+
+    /* ============================================================================
+       7. Three.js 3D Bee Engine & 60fps Optimization
+       ============================================================================ */
+    const canvas = document.getElementById('bee-canvas');
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: 'high-performance',
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = false;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.28;
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      40,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100
+    );
+    camera.position.set(0, 0, 5);
+
+    window.addEventListener('resize', updateStarMaskPosition);
+    updateStarMaskPosition();
+
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const envTexture = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTexture;
+    scene.environmentIntensity = 0.85;
+
+    const ambientLight = new THREE.AmbientLight(0xd8b4fe, 0.45);
+    scene.add(ambientLight);
+
+    const goldenKeyLight = new THREE.DirectionalLight(0xffd580, 2.6);
+    goldenKeyLight.position.set(3.2, 4.0, 4.5);
+    scene.add(goldenKeyLight);
+
+    const violetRimLight = new THREE.DirectionalLight(0xa855f7, 2.8);
+    violetRimLight.position.set(-4.0, 2.2, -2.5);
+    scene.add(violetRimLight);
+
+    const nectarUnderLight = new THREE.PointLight(0xfbbf24, 1.4, 10);
+    nectarUnderLight.position.set(1.5, -1.5, 2.5);
+    scene.add(nectarUnderLight);
+
+    const beeRig = new THREE.Group();
+    const beeTrickGroup = new THREE.Group();
+    beeRig.add(beeTrickGroup);
+    scene.add(beeRig);
+
+    const hitboxGeo = new THREE.SphereGeometry(0.65, 8, 8);
+    const hitboxMat = new THREE.MeshBasicMaterial({ visible: false });
+    const beeHitbox = new THREE.Mesh(hitboxGeo, hitboxMat);
+    beeHitbox.name = 'beeHitbox';
+    beeTrickGroup.add(beeHitbox);
+
+    let mixer = null;
+    let hoverAction = null;
+    let beeLoaded = false;
+
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2(0, 0);
+    let pointerMoved = false;
+    let isPointerOverBee = false;
+
+    let lastScrollY = window.scrollY;
+    let scrollVelocity = 0;
+
+    /* ============================================================================
+       8. Randomized Multi-Motion Hover Choreography Controller
+       ============================================================================ */
+    let isPerformingTrick = false;
+    let currentTrickIndex = -1;
+    let lastMoveIndex = -1;
+    let trickElapsed = 0;
+    let trickDuration = 1.0;
+
+    const TRICK_NAMES = [
+      '360_barrel_roll',
+      '180_pirouette_lookback',
+      '360_tornado_yaw',
+      'acrobatic_loop_de_loop',
+      'figure8_dash_bank',
+    ];
+
+    function triggerRandomTrick() {
+      if (isPerformingTrick || prefersReducedMotion) return;
+
+      let nextIndex;
+      do {
+        nextIndex = Math.floor(Math.random() * TRICK_NAMES.length);
+      } while (nextIndex === lastMoveIndex && TRICK_NAMES.length > 1);
+
+      lastMoveIndex = nextIndex;
+      currentTrickIndex = nextIndex;
+      isPerformingTrick = true;
+      trickElapsed = 0;
+
+      switch (nextIndex) {
+        case 0: trickDuration = 0.95; break;
+        case 1: trickDuration = 1.15; break;
+        case 2: trickDuration = 0.92; break;
+        case 3: trickDuration = 1.10; break;
+        case 4: trickDuration = 1.18; break;
+        default: trickDuration = 1.0;
+      }
+    }
+
+    function updateTrickAnimation(delta) {
+      if (!isPerformingTrick) {
+        beeTrickGroup.position.set(0, 0, 0);
+        beeTrickGroup.rotation.set(0, 0, 0);
+        return;
+      }
+
+      trickElapsed += delta;
+      const progress = Math.min(trickElapsed / trickDuration, 1);
+      const eased = easeInOutCubic(progress);
+
+      beeTrickGroup.position.set(0, 0, 0);
+      beeTrickGroup.rotation.set(0, 0, 0);
+
+      switch (currentTrickIndex) {
+        case 0: {
+          beeTrickGroup.rotation.z = eased * Math.PI * 2;
+          beeTrickGroup.position.y = Math.sin(progress * Math.PI) * 0.08;
+          break;
+        }
+        case 1: {
+          let yawOffset = 0;
+          if (progress < 0.4) {
+            yawOffset = easeInOutCubic(progress / 0.4) * Math.PI;
+          } else if (progress < 0.65) {
+            yawOffset = Math.PI;
+          } else {
+            const snapT = easeInOutCubic((progress - 0.65) / 0.35);
+            yawOffset = Math.PI * (1 - snapT);
+          }
+          beeTrickGroup.rotation.y = yawOffset;
+          beeTrickGroup.position.z = Math.sin(progress * Math.PI) * 0.06;
+          break;
+        }
+        case 2: {
+          beeTrickGroup.rotation.y = eased * Math.PI * 2;
+          beeTrickGroup.position.y = Math.sin(progress * Math.PI) * 0.05;
+          break;
+        }
+        case 3: {
+          const angle = eased * Math.PI * 2;
+          beeTrickGroup.rotation.x = -angle;
+          beeTrickGroup.position.y = (1 - Math.cos(angle)) * 0.12;
+          beeTrickGroup.position.z = -Math.sin(angle) * 0.12;
+          break;
+        }
+        case 4: {
+          const tAngle = progress * Math.PI * 2;
+          const dashX = Math.sin(tAngle) * 0.14;
+          const dashY = Math.sin(tAngle * 2) * 0.05;
+          const bankRoll = -Math.cos(tAngle) * THREE.MathUtils.degToRad(35);
+
+          beeTrickGroup.position.x = dashX;
+          beeTrickGroup.position.y = dashY;
+          beeTrickGroup.rotation.z = bankRoll;
+          break;
+        }
+      }
+
+      if (progress >= 1) {
+        beeTrickGroup.position.set(0, 0, 0);
+        beeTrickGroup.rotation.set(0, 0, 0);
+        isPerformingTrick = false;
+        trickElapsed = 0;
+      }
+    }
+
+    /* ============================================================================
+       9. Non-Blocking Async Load of Bee 2 enhanced.glb (Zero First-Paint Delay)
+       ============================================================================ */
+    function loadBeeDataAsync() {
+      return new Promise((resolve) => {
+        if (window.BEE_GLB_DATA_URI) {
+          resolve(window.BEE_GLB_DATA_URI);
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = './bee-data.js';
+        script.async = true;
+        script.onload = () => resolve(window.BEE_GLB_DATA_URI || './Bee%202%20enhanced.glb');
+        script.onerror = () => resolve('./Bee%202%20enhanced.glb');
+        document.body.appendChild(script);
+      });
+    }
+
+    function initBeeModel() {
+      loadBeeDataAsync().then((beeModelUrl) => {
+        const loader = new GLTFLoader();
+        loader.load(
+          beeModelUrl,
+          async (gltf) => {
+            const model = gltf.scene;
+
+            const box = new THREE.Box3().setFromObject(model);
+            const size = box.getSize(new THREE.Vector3());
+            const center = box.getCenter(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z) || 1;
+            const normScale = 0.95 / maxDim;
+
+            model.scale.setScalar(normScale);
+            model.position.set(
+              -center.x * normScale,
+              -center.y * normScale,
+              -center.z * normScale
+            );
+
+            try {
+              const parser = gltf.parser;
+              const [diffuseTex, , normalTex, occlusionTex] = await Promise.all([
+                parser.getDependency('texture', 0).catch(() => null),
+                Promise.resolve(null),
+                parser.getDependency('texture', 2).catch(() => null),
+                parser.getDependency('texture', 3).catch(() => null),
+              ]);
+
+              if (diffuseTex) {
+                diffuseTex.colorSpace = THREE.SRGBColorSpace;
+                diffuseTex.flipY = false;
+                diffuseTex.needsUpdate = true;
+              }
+              if (normalTex) {
+                normalTex.flipY = false;
+                normalTex.needsUpdate = true;
+              }
+              if (occlusionTex) {
+                occlusionTex.flipY = false;
+                occlusionTex.needsUpdate = true;
+              }
+
+              const upgradedMaterial = new THREE.MeshStandardMaterial({
+                color: 0xffffff,
+                map: diffuseTex || null,
+                normalMap: normalTex || null,
+                aoMap: occlusionTex || null,
+                roughness: 0.35,
+                metalness: 0.25,
+                envMapIntensity: 1.4,
+                side: THREE.DoubleSide,
+              });
+              upgradedMaterial.needsUpdate = true;
+
+              model.traverse((child) => {
+                if (child.isMesh) {
+                  child.material = upgradedMaterial;
+                }
+              });
+            } catch (err) {
+              console.warn('Fallback texture loading:', err);
+            }
+
+            beeTrickGroup.add(model);
+
+            if (gltf.animations && gltf.animations.length > 0) {
+              mixer = new THREE.AnimationMixer(model);
+              const hoverClip =
+                THREE.AnimationClip.findByName(gltf.animations, '_bee_hover') ||
+                gltf.animations[0];
+              hoverAction = mixer.clipAction(hoverClip);
+              hoverAction.setLoop(THREE.LoopRepeat, Infinity);
+              hoverAction.play();
+            }
+
+            beeLoaded = true;
+          },
+          undefined,
+          (err) => {
+            console.error('Failed to load Bee 2 enhanced.glb:', err);
+          }
+        );
+      });
+    }
+
+    // Start async bee load immediately after first paint frame so hero & video appear instantaneously
+    requestAnimationFrame(() => initBeeModel());
+
+    /* ============================================================================
+       10. Pointer Tracking (Throttled Coordinates + Dirty Flag)
+       ============================================================================ */
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
+        pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        pointerMoved = true;
+      },
+      { passive: true }
+    );
+
+    /* ============================================================================
+       11. Resize Handler
+       ============================================================================ */
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+      cacheSectionMetrics();
+      updateStarMaskPosition();
+      updateScrollDrivenComponents();
+      updateNavTheme();
+    });
+
+    /* ============================================================================
+       12. Render & Choreography Loop (Locked 60fps)
+       ============================================================================ */
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const delta = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const currentScrollY = window.scrollY;
+      const scrollProgress = THREE.MathUtils.clamp(currentScrollY / maxScroll, 0, 1);
+
+      const instantVel = Math.abs(currentScrollY - lastScrollY) / Math.max(delta, 0.008);
+      lastScrollY = currentScrollY;
+      scrollVelocity = THREE.MathUtils.lerp(scrollVelocity, instantVel, 0.12);
+
+      if (beeLoaded) {
+        if (pointerMoved) {
+          raycaster.setFromCamera(pointerNDC, camera);
+          const hits = raycaster.intersectObject(beeHitbox, false);
+          const hitNow = hits.length > 0;
+
+          if (hitNow && !isPointerOverBee) {
+            document.body.style.cursor = 'pointer';
+            if (!isPerformingTrick) {
+              triggerRandomTrick();
+            }
+          } else if (!hitNow && isPointerOverBee) {
+            document.body.style.cursor = '';
+          }
+          isPointerOverBee = hitNow;
+          pointerMoved = false;
+        }
+
+        const keyframes = getFlightKeyframes();
+
+        let k0 = keyframes[0];
+        let k1 = keyframes[keyframes.length - 1];
+        for (let i = 0; i < keyframes.length - 1; i++) {
+          if (scrollProgress >= keyframes[i].t && scrollProgress <= keyframes[i + 1].t) {
+            k0 = keyframes[i];
+            k1 = keyframes[i + 1];
+            break;
+          }
+        }
+
+        const segSpan = Math.max(0.0001, k1.t - k0.t);
+        const localT = THREE.MathUtils.clamp((scrollProgress - k0.t) / segSpan, 0, 1);
+        const easedT = easeInOutCubic(localT);
+
+        let targetX = THREE.MathUtils.lerp(k0.x, k1.x, easedT);
+        let targetY = THREE.MathUtils.lerp(k0.y, k1.y, easedT);
+        const targetZ = THREE.MathUtils.lerp(k0.z, k1.z, easedT);
+        const targetScale = THREE.MathUtils.lerp(k0.scale, k1.scale, easedT);
+
+        let targetYaw = lerpAngle(k0.yaw, k1.yaw, easedT);
+        let targetPitch = THREE.MathUtils.lerp(k0.pitch, k1.pitch, easedT);
+        let targetRoll = THREE.MathUtils.lerp(k0.roll, k1.roll, easedT);
+
+        const { halfH } = getFrustumHalfSize();
+        if (scrollProgress > 0.002 && scrollProgress < 0.998) {
+          const diveArc = Math.sin(localT * Math.PI) * -0.16 * halfH * 2;
+          targetY += diveArc;
+          targetPitch += Math.sin(localT * Math.PI) * THREE.MathUtils.degToRad(10);
+          targetRoll += (k1.x - k0.x) * 0.12;
+        }
+
+        if (!prefersReducedMotion) {
+          const pxToWorldY = (2 * halfH) / window.innerHeight;
+          const bobAmplitude = currentScrollY <= 2 ? 6 * pxToWorldY : 9 * pxToWorldY;
+          targetY += Math.sin(elapsed * 2.4) * bobAmplitude;
+        }
+
+        const followStrength = currentScrollY <= 2 ? 0.08 : 0.15;
+        targetYaw += pointerNDC.x * followStrength;
+        targetPitch += -pointerNDC.y * followStrength * 0.6;
+        targetRoll += -pointerNDC.x * followStrength * 0.4;
+
+        const damp = 1 - Math.exp(-8 * delta);
+        beeRig.position.x = THREE.MathUtils.lerp(beeRig.position.x, targetX, damp);
+        beeRig.position.y = THREE.MathUtils.lerp(beeRig.position.y, targetY, damp);
+        beeRig.position.z = THREE.MathUtils.lerp(beeRig.position.z, targetZ, damp);
+
+        const currentScale = beeRig.scale.x;
+        beeRig.scale.setScalar(THREE.MathUtils.lerp(currentScale, targetScale, damp));
+
+        beeRig.rotation.order = 'YXZ';
+        beeRig.rotation.y = lerpAngle(beeRig.rotation.y, targetYaw, damp);
+        beeRig.rotation.x = THREE.MathUtils.lerp(beeRig.rotation.x, targetPitch, damp);
+        beeRig.rotation.z = THREE.MathUtils.lerp(beeRig.rotation.z, targetRoll, damp);
+
+        updateTrickAnimation(delta);
+
+        const isMovingFast = scrollVelocity > 60;
+        const desiredTimeScale = isPerformingTrick ? 2.4 : isMovingFast ? 1.85 : 1.15;
+        if (mixer) {
+          mixer.timeScale = THREE.MathUtils.lerp(mixer.timeScale, desiredTimeScale, 0.1);
+          mixer.update(delta);
+        }
+
+        const targetGoldenIntensity = isPerformingTrick || isPointerOverBee ? 3.8 : 2.6;
+        goldenKeyLight.intensity = THREE.MathUtils.lerp(
+          goldenKeyLight.intensity,
+          targetGoldenIntensity,
+          0.1
+        );
+      }
+
+      // Smooth coverflow interpolation inside animation loop
+      if (coverflowCards.length > 0) {
+        if (Math.abs(targetCoverflowIdx - currentCoverflowIdx) < 0.002) {
+          currentCoverflowIdx = targetCoverflowIdx;
+        } else {
+          currentCoverflowIdx = THREE.MathUtils.lerp(currentCoverflowIdx, targetCoverflowIdx, 0.12);
+        }
+
+        const activeDot = Math.round(currentCoverflowIdx);
+        coverflowDots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === activeDot);
+        });
+
+        const vw = window.innerWidth;
+        const xSpread = vw < 480 ? 185 : vw < 768 ? 230 : 310;
+        const zDepth = vw < 640 ? 130 : 165;
+        coverflowCards.forEach((card, i) => {
+          const offset = i - currentCoverflowIdx;
+          const absOffset = Math.abs(offset);
+          const tx = offset * xSpread;
+          const tz = -absOffset * zDepth;
+          const ry = THREE.MathUtils.clamp(offset * -36, -48, 48);
+          const scale = Math.max(0.78, 1 - absOffset * 0.1);
+          const opacity = Math.max(0.25, 1 - absOffset * 0.35);
+          const zIndex = Math.round(100 - absOffset * 10);
+          card.style.transform = `translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+          card.style.opacity = `${opacity.toFixed(2)}`;
+          card.style.zIndex = `${zIndex}`;
+        });
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
