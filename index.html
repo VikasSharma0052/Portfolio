@@ -20,6 +20,22 @@
 
   <link rel="stylesheet" href="./styles.css" />
 
+  <!-- Fix Middle Project Cards Hit-Testing & Full-Card Link Behavior -->
+  <style>
+    .coverflow-viewport,
+    .coverflow-track,
+    .coverflow-card {
+      transform-style: flat !important;
+    }
+
+    .coverflow-card {
+      cursor: pointer;
+      pointer-events: auto;
+      text-decoration: none;
+      color: inherit;
+    }
+  </style>
+
   <!-- Three.js ES Module Import Map -->
   <script type="importmap">
     {
@@ -453,7 +469,7 @@
             <div class="coverflow-viewport">
               <div class="coverflow-track" id="coverflow-track">
                 <!-- Project 1: Prism Insurance Data Analysis -->
-                <article class="coverflow-card light-glass-card" data-index="0">
+                <a href="https://github.com/VikasSharma0052/Prism-Insurance-Data-Analysis-PowerBI" target="_blank" rel="noopener noreferrer" class="coverflow-card light-glass-card" data-index="0">
                   <div class="project-banner banner-grad-1">
                     <div class="project-icon-badge" aria-hidden="true">
                       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -472,15 +488,15 @@
                     <p class="project-desc">
                       Analyzed 10,004 insurance policy and claim records across 5 policy types using MS SQL Server and an interactive Power BI KPI dashboard.
                     </p>
-                    <a href="https://github.com/VikasSharma0052/Prism-Insurance-Data-Analysis-PowerBI" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <span class="project-link">
                       <span>View Project</span>
                       <span aria-hidden="true">&rarr;</span>
-                    </a>
+                    </span>
                   </div>
-                </article>
+                </a>
 
                 <!-- Project 2: ElectroHub E-Commerce Store Data Analysis -->
-                <article class="coverflow-card light-glass-card" data-index="1">
+                <a href="https://github.com/VikasSharma0052/ElectroHub-E-Commerce-Store-Data-Analysis---PowerBI" target="_blank" rel="noopener noreferrer" class="coverflow-card light-glass-card" data-index="1">
                   <div class="project-banner banner-grad-2">
                     <div class="project-icon-badge" aria-hidden="true">
                       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -500,15 +516,15 @@
                     <p class="project-desc">
                       Two-page interactive Power BI report analyzing 3.51K orders (2020&ndash;2024), profit margins, promotional discounts, and top products.
                     </p>
-                    <a href="https://github.com/VikasSharma0052/ElectroHub-E-Commerce-Store-Data-Analysis---PowerBI" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <span class="project-link">
                       <span>View Project</span>
                       <span aria-hidden="true">&rarr;</span>
-                    </a>
+                    </span>
                   </div>
-                </article>
+                </a>
 
                 <!-- Project 3: Coffee Shop Sales Analysis -->
-                <article class="coverflow-card light-glass-card" data-index="2">
+                <a href="https://github.com/VikasSharma0052/Coffee-Shop-Sales-Analysis" target="_blank" rel="noopener noreferrer" class="coverflow-card light-glass-card" data-index="2">
                   <div class="project-banner banner-grad-3">
                     <div class="project-icon-badge" aria-hidden="true">
                       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -530,15 +546,15 @@
                     <p class="project-desc">
                       Interactive Excel dashboard evaluating 149,116 transactions across 3 store locations, uncovering peak hours, footfall, and product trends.
                     </p>
-                    <a href="https://github.com/VikasSharma0052/Coffee-Shop-Sales-Analysis" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <span class="project-link">
                       <span>View Project</span>
                       <span aria-hidden="true">&rarr;</span>
-                    </a>
+                    </span>
                   </div>
-                </article>
+                </a>
 
                 <!-- Project 4: Superstore Sales Analysis -->
-                <article class="coverflow-card light-glass-card" data-index="3">
+                <a href="https://github.com/VikasSharma0052/Superstore-Sales-Analysis" target="_blank" rel="noopener noreferrer" class="coverflow-card light-glass-card" data-index="3">
                   <div class="project-banner banner-grad-4">
                     <div class="project-icon-badge" aria-hidden="true">
                       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -559,15 +575,15 @@
                     <p class="project-desc">
                       Exploratory analysis of 9,994 Sample Superstore orders in Python &amp; Plotly uncovering monthly sales trends, profit, and segment performance.
                     </p>
-                    <a href="https://github.com/VikasSharma0052/Superstore-Sales-Analysis" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <span class="project-link">
                       <span>View Project</span>
                       <span aria-hidden="true">&rarr;</span>
-                    </a>
+                    </span>
                   </div>
-                </article>
+                </a>
                   
                 <!-- Project 5: Flight Price Data Analysis -->
-                <article class="coverflow-card light-glass-card" data-index="4">
+                <a href="https://github.com/VikasSharma0052/Flight-Price-Data-Analysis" target="_blank" rel="noopener noreferrer" class="coverflow-card light-glass-card" data-index="4">
                   <div class="project-banner banner-grad-5">
                     <div class="project-icon-badge" aria-hidden="true">
                       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -585,15 +601,15 @@
                     <p class="project-desc">
                       Cleaned and transformed 10,683 airline ticket records using Pandas and NumPy, engineering temporal features across routes and stops.
                     </p>
-                    <a href="https://github.com/VikasSharma0052/Flight-Price-Data-Analysis" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <span class="project-link">
                       <span>View Project</span>
                       <span aria-hidden="true">&rarr;</span>
-                    </a>
+                    </span>
                   </div>
-                </article>
+                </a>
 
                 <!-- Project 6: Red Wine EDA -->
-                <article class="coverflow-card light-glass-card" data-index="5">
+                <a href="https://github.com/VikasSharma0052/Red-Wine-EDA" target="_blank" rel="noopener noreferrer" class="coverflow-card light-glass-card" data-index="5">
                   <div class="project-banner banner-grad-6">
                     <div class="project-icon-badge" aria-hidden="true">
                       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -613,12 +629,12 @@
                     <p class="project-desc">
                       Exploratory analysis of 1,599 physicochemical wine records handling duplicates and visualizing alcohol-to-quality correlations.
                     </p>
-                    <a href="https://github.com/VikasSharma0052/Red-Wine-EDA" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <span class="project-link">
                       <span>View Project</span>
                       <span aria-hidden="true">&rarr;</span>
-                    </a>
+                    </span>
                   </div>
-                </article>
+                </a>
               </div>
             </div>
 
@@ -1235,6 +1251,7 @@
        ============================================================================ */
     let targetCoverflowIdx = 0;
     let currentCoverflowIdx = 0;
+    let lastRenderedCoverflowIdx = -1;
 
     function updateScrollDrivenComponents() {
       // Batch DOM reads first to eliminate forced synchronous layout thrashing
@@ -1845,6 +1862,7 @@
       updateStarMaskPosition();
       updateScrollDrivenComponents();
       updateNavTheme();
+      lastRenderedCoverflowIdx = -1;
     });
 
     /* ============================================================================
@@ -1961,7 +1979,7 @@
         );
       }
 
-      // Smooth coverflow interpolation inside animation loop
+      // Smooth coverflow interpolation inside animation loop (Z=0 stacking so middle cards always click)
       if (coverflowCards.length > 0) {
         if (Math.abs(targetCoverflowIdx - currentCoverflowIdx) < 0.002) {
           currentCoverflowIdx = targetCoverflowIdx;
@@ -1969,27 +1987,29 @@
           currentCoverflowIdx = THREE.MathUtils.lerp(currentCoverflowIdx, targetCoverflowIdx, 0.12);
         }
 
-        const activeDot = Math.round(currentCoverflowIdx);
-        coverflowDots.forEach((dot, idx) => {
-          dot.classList.toggle('active', idx === activeDot);
-        });
+        if (Math.abs(lastRenderedCoverflowIdx - currentCoverflowIdx) > 0.0001) {
+          lastRenderedCoverflowIdx = currentCoverflowIdx;
+          const activeDot = Math.round(currentCoverflowIdx);
+          coverflowDots.forEach((dot, idx) => {
+            dot.classList.toggle('active', idx === activeDot);
+          });
 
-        const vw = window.innerWidth;
-        const xSpread = vw < 480 ? 185 : vw < 768 ? 230 : 310;
-        const zDepth = vw < 640 ? 130 : 165;
-        coverflowCards.forEach((card, i) => {
-          const offset = i - currentCoverflowIdx;
-          const absOffset = Math.abs(offset);
-          const tx = offset * xSpread;
-          const tz = -absOffset * zDepth;
-          const ry = THREE.MathUtils.clamp(offset * -36, -48, 48);
-          const scale = Math.max(0.78, 1 - absOffset * 0.1);
-          const opacity = Math.max(0.25, 1 - absOffset * 0.35);
-          const zIndex = Math.round(100 - absOffset * 10);
-          card.style.transform = `translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-          card.style.opacity = `${opacity.toFixed(2)}`;
-          card.style.zIndex = `${zIndex}`;
-        });
+          const vw = window.innerWidth;
+          const xSpread = vw < 480 ? 185 : vw < 768 ? 230 : 310;
+          coverflowCards.forEach((card, i) => {
+            const offset = i - currentCoverflowIdx;
+            const absOffset = Math.abs(offset);
+            const tx = offset * xSpread;
+            const ry = THREE.MathUtils.clamp(offset * -34, -45, 45);
+            const scale = Math.max(0.72, 1 - absOffset * 0.14);
+            const opacity = Math.max(0.25, 1 - absOffset * 0.35);
+            const zIndex = Math.round(100 - absOffset * 10);
+            card.style.transform = `perspective(1200px) translateX(${tx.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+            card.style.opacity = `${opacity.toFixed(2)}`;
+            card.style.zIndex = `${zIndex}`;
+            card.style.pointerEvents = absOffset < 1.6 ? 'auto' : 'none';
+          });
+        }
       }
 
       renderer.render(scene, camera);
